@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BatStateU CMTA Exam Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Login / Instructions -->
+    <section id="loginPage" class="page">
+      <div class="card">
+        <h1>Batangas State University</h1>
+        <p class="sub">The National Engineering University</p>
+        <h2>CMTA Examination</h2>
+        <label class="field">
+          <span>Candidate name</span>
+          <input id="candidateNameInput" type="text" placeholder="Last, First M." />
+        </label>
+        <label class="field">
+          <span>Exam title</span>
+          <input id="examTitleInput" type="text" placeholder="CMTA Master Exam (206 items)" value="CMTA Master Exam (206 items)" />
+        </label>
+        <label class="field checkbox">
+          <input id="agreeRules" type="checkbox" />
+          <span>I agree to take this exam under secure and academic‑integrity conditions.</span>
+        </label>
+        <button id="startBtn" class="btn primary">Start exam</button>
+        <div class="note">
+          <p>Security: fullscreen enforcement, tab‑switch alerts, copy/paste blocking, autosave.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam -->
+    <section id="examPage" class="page" style="display:none;">
+      <div class="exam-header">
+        <div>
+          <h2 id="examTitleLabel">CMTA Master Exam</h2>
+          <p>Candidate: <strong id="candidateNameLabel">—</strong></p>
+        </div>
+        <div class="exam-actions">
+          <button id="toggleFullscreen" class="btn small">Enter fullscreen</button>
+          <button id="submitExamBtn" class="btn primary">Submit exam</button>
+        </div>
+      </div>
+
+      <div id="questionList" class="question-list"></div>
+    </section>
+
+    <!-- Results -->
+    <section id="resultsPage" class="page" style="display:none;">
+      <div class="card">
+        <h2>Results</h2>
+        <div id="summary"></div>
+
+        <hr />
+
+        <!-- BatStateU themed matrix -->
+        <section class="batstateu-report">
+          <header class="batstateu-header">
+            <div class="brand">
+              <!-- Replace with official logo path -->
+              <img class="brand-logo" src="assets/batstateu-logo.png" alt="Batangas State University logo">
+              <div class="brand-text">
+                <h2>Batangas State University</h2>
+                <p>The National Engineering University</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <h3>Topic Performance Matrix</h3>
+              <p class="exam-submeta">Exam: <span id="examTitle">—</span> • Candidate: <span id="candidateName">—</span></p>
+            </div>
+          </header>
+
+          <table class="batstateu-matrix" id="topicMatrix">
+            <thead>
+              <tr>
+                <th>Topic (Title)</th>
+                <th>Total questions</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
+                <th>Flagged</th>
+                <th>Score (weighted)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr class="overall">
+                <td>Overall</td>
+                <td id="overallTotalQ">0</td>
+                <td id="overallCorrect">0</td>
+                <td id="overallIncorrect">0</td>
+                <td id="overallFlagged">0</td>
+                <td id="overallWeighted">0 / 0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+
+        <hr />
+
+        <h3>Detailed feedback</h3>
+        <div id="answerSummary"></div>
+
+        <div class="actions">
+          <button id="restartBtn" class="btn">Back to start</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
